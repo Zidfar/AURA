@@ -21,6 +21,8 @@ import { Route as AppPetugasRouteImport } from './routes/_app.petugas'
 import { Route as AppAdminRouteImport } from './routes/_app.admin'
 import { Route as AppAdminIndexRouteImport } from './routes/_app.admin.index'
 import { Route as AppAdminUsersRouteImport } from './routes/_app.admin.users'
+import { Route as AppAdminRoadsRouteImport } from './routes/_app.admin.roads'
+import { Route as AppAdminReportsRouteImport } from './routes/_app.admin.reports'
 import { Route as AppAdminReportsIdRouteImport } from './routes/_app.admin.reports.$id'
 
 const TimRoute = TimRouteImport.update({
@@ -82,10 +84,20 @@ const AppAdminUsersRoute = AppAdminUsersRouteImport.update({
   path: '/users',
   getParentRoute: () => AppAdminRoute,
 } as any)
-const AppAdminReportsIdRoute = AppAdminReportsIdRouteImport.update({
-  id: '/reports/$id',
-  path: '/reports/$id',
+const AppAdminRoadsRoute = AppAdminRoadsRouteImport.update({
+  id: '/roads',
+  path: '/roads',
   getParentRoute: () => AppAdminRoute,
+} as any)
+const AppAdminReportsRoute = AppAdminReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => AppAdminRoute,
+} as any)
+const AppAdminReportsIdRoute = AppAdminReportsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => AppAdminReportsRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -98,6 +110,8 @@ export interface FileRoutesByFullPath {
   '/warga': typeof AppWargaRoute
   '/auth/login': typeof AuthLoginRoute
   '/auth/signup': typeof AuthSignupRoute
+  '/admin/reports': typeof AppAdminReportsRouteWithChildren
+  '/admin/roads': typeof AppAdminRoadsRoute
   '/admin/users': typeof AppAdminUsersRoute
   '/admin/': typeof AppAdminIndexRoute
   '/admin/reports/$id': typeof AppAdminReportsIdRoute
@@ -111,6 +125,8 @@ export interface FileRoutesByTo {
   '/warga': typeof AppWargaRoute
   '/auth/login': typeof AuthLoginRoute
   '/auth/signup': typeof AuthSignupRoute
+  '/admin/reports': typeof AppAdminReportsRouteWithChildren
+  '/admin/roads': typeof AppAdminRoadsRoute
   '/admin/users': typeof AppAdminUsersRoute
   '/admin': typeof AppAdminIndexRoute
   '/admin/reports/$id': typeof AppAdminReportsIdRoute
@@ -127,6 +143,8 @@ export interface FileRoutesById {
   '/_app/warga': typeof AppWargaRoute
   '/auth/login': typeof AuthLoginRoute
   '/auth/signup': typeof AuthSignupRoute
+  '/_app/admin/reports': typeof AppAdminReportsRouteWithChildren
+  '/_app/admin/roads': typeof AppAdminRoadsRoute
   '/_app/admin/users': typeof AppAdminUsersRoute
   '/_app/admin/': typeof AppAdminIndexRoute
   '/_app/admin/reports/$id': typeof AppAdminReportsIdRoute
@@ -143,6 +161,8 @@ export interface FileRouteTypes {
     | '/warga'
     | '/auth/login'
     | '/auth/signup'
+    | '/admin/reports'
+    | '/admin/roads'
     | '/admin/users'
     | '/admin/'
     | '/admin/reports/$id'
@@ -156,6 +176,8 @@ export interface FileRouteTypes {
     | '/warga'
     | '/auth/login'
     | '/auth/signup'
+    | '/admin/reports'
+    | '/admin/roads'
     | '/admin/users'
     | '/admin'
     | '/admin/reports/$id'
@@ -171,6 +193,8 @@ export interface FileRouteTypes {
     | '/_app/warga'
     | '/auth/login'
     | '/auth/signup'
+    | '/_app/admin/reports'
+    | '/_app/admin/roads'
     | '/_app/admin/users'
     | '/_app/admin/'
     | '/_app/admin/reports/$id'
@@ -272,26 +296,54 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppAdminUsersRouteImport
       parentRoute: typeof AppAdminRoute
     }
+    '/_app/admin/roads': {
+      id: '/_app/admin/roads'
+      path: '/roads'
+      fullPath: '/admin/roads'
+      preLoaderRoute: typeof AppAdminRoadsRouteImport
+      parentRoute: typeof AppAdminRoute
+    }
+    '/_app/admin/reports': {
+      id: '/_app/admin/reports'
+      path: '/reports'
+      fullPath: '/admin/reports'
+      preLoaderRoute: typeof AppAdminReportsRouteImport
+      parentRoute: typeof AppAdminRoute
+    }
     '/_app/admin/reports/$id': {
       id: '/_app/admin/reports/$id'
-      path: '/reports/$id'
+      path: '/$id'
       fullPath: '/admin/reports/$id'
       preLoaderRoute: typeof AppAdminReportsIdRouteImport
-      parentRoute: typeof AppAdminRoute
+      parentRoute: typeof AppAdminReportsRoute
     }
   }
 }
 
-interface AppAdminRouteChildren {
-  AppAdminUsersRoute: typeof AppAdminUsersRoute
-  AppAdminIndexRoute: typeof AppAdminIndexRoute
+interface AppAdminReportsRouteChildren {
   AppAdminReportsIdRoute: typeof AppAdminReportsIdRoute
 }
 
+const AppAdminReportsRouteChildren: AppAdminReportsRouteChildren = {
+  AppAdminReportsIdRoute: AppAdminReportsIdRoute,
+}
+
+const AppAdminReportsRouteWithChildren = AppAdminReportsRoute._addFileChildren(
+  AppAdminReportsRouteChildren,
+)
+
+interface AppAdminRouteChildren {
+  AppAdminReportsRoute: typeof AppAdminReportsRouteWithChildren
+  AppAdminRoadsRoute: typeof AppAdminRoadsRoute
+  AppAdminUsersRoute: typeof AppAdminUsersRoute
+  AppAdminIndexRoute: typeof AppAdminIndexRoute
+}
+
 const AppAdminRouteChildren: AppAdminRouteChildren = {
+  AppAdminReportsRoute: AppAdminReportsRouteWithChildren,
+  AppAdminRoadsRoute: AppAdminRoadsRoute,
   AppAdminUsersRoute: AppAdminUsersRoute,
   AppAdminIndexRoute: AppAdminIndexRoute,
-  AppAdminReportsIdRoute: AppAdminReportsIdRoute,
 }
 
 const AppAdminRouteWithChildren = AppAdminRoute._addFileChildren(
