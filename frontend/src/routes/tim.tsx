@@ -66,7 +66,7 @@ const TEAM_MEMBERS = [
     id: 2,
     name: "Dewi Wati",
     role: "Data Science",
-    task: "Menganalisis data spasial (GIS) tata kota Jakarta, merancang indeks prioritas perbaikan jalan berdasarkan tingkat kerusakan dan kepadatan lalu lintas harian.",
+    task: "Menganalisis data spasial (GIS) tata kota di Indonesia, merancang indeks prioritas perbaikan jalan berdasarkan tingkat kerusakan dan kepadatan lalu lintas harian.",
     github: "https://github.com/dewi",
     linkedin: "https://linkedin.com/in/dewi",
     instagram: "https://instagram.com/dewi",
@@ -84,7 +84,7 @@ const TEAM_MEMBERS = [
     task: "Merancang arsitektur database Supabase, mengelola REST APIs, sistem otentikasi multi-role (Warga/Petugas/Admin), serta optimasi serverless Cloudflare.",
     github: "https://github.com/yzohan",
     linkedin: "https://linkedin.com/in/nathania-englandia-b4b59836b",
-    instagram: "https://instagram.com/nathania",
+    instagram: "https://instagram.com/nvzyox",
     avatarText: "NS",
     avatarImage: member3,
     gradientFrom: "from-blue-400",
@@ -188,8 +188,7 @@ function TeamPage() {
 
                   {/* Header Badge & Social Links */}
                   <div className="mt-8 flex justify-between items-center">
-                    <Badge className={`border text-[9px] md:text-[10px] font-bold flex items-center gap-1 py-0.5 px-2 ${m.badgeBg}`}>
-                      {getPathIcon(m.pathType)}
+                    <Badge className={`border text-[9px] md:text-[10px] font-bold py-0.5 px-2 ${m.badgeBg}`}>
                       {m.role}
                     </Badge>
                     
@@ -259,8 +258,7 @@ function TeamPage() {
                 key={p.name} 
                 className={`rounded-3xl border p-5 transition-all shadow-xs dark:shadow-none hover:shadow-md flex flex-col justify-between ${p.color}`}
               >
-                <div className="flex items-center gap-2 mb-3">
-                  {p.icon}
+                <div className="mb-3">
                   <h3 className="text-sm md:text-base font-bold tracking-tight">{p.name}</h3>
                 </div>
                 <p className="text-xs md:text-sm leading-relaxed opacity-95 font-medium">{p.desc}</p>
