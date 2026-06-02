@@ -1,8 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader, SiteFooter } from "@/components/site-chrome";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
+import member1 from "@/assets/member-1.jpg";
+import member2 from "@/assets/member-2.jpg";
+import member3 from "@/assets/member-3.jpg";
+import member4 from "@/assets/member-4.jpg";
+import member5 from "@/assets/member-5.jpg";
 import { Badge } from "@/components/ui/badge";
-import { Github, Linkedin, Cpu, TrendingUp, Terminal, Award, Briefcase } from "lucide-react";
+import { Github, Linkedin, Instagram, Cpu, TrendingUp, Terminal, Award, Briefcase } from "lucide-react";
 
 export const Route = createFileRoute("/tim")({
   head: () => ({
@@ -47,9 +52,11 @@ const TEAM_MEMBERS = [
     name: "Dennis Satriani Sucipto Putra",
     role: "Artificial Intelligence",
     task: "Membangun model computer vision YOLOv8 untuk mendeteksi keretakan dan lubang jalan secara real-time dari video feed dengan akurasi klasifikasi mencapai 94%.",
-    github: "https://github.com/dennis",
-    linkedin: "https://linkedin.com/in/dennis",
+    github: "https://github.com/dennis1645",
+    linkedin: "https://www.linkedin.com/in/dennissp/",
+    instagram: "https://instagram.com/dennis",
     avatarText: "DS",
+    avatarImage: member1,
     gradientFrom: "from-emerald-400",
     gradientTo: "to-teal-600",
     badgeBg: "bg-emerald-100 text-emerald-800 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800",
@@ -62,7 +69,9 @@ const TEAM_MEMBERS = [
     task: "Menganalisis data spasial (GIS) tata kota Jakarta, merancang indeks prioritas perbaikan jalan berdasarkan tingkat kerusakan dan kepadatan lalu lintas harian.",
     github: "https://github.com/dewi",
     linkedin: "https://linkedin.com/in/dewi",
+    instagram: "https://instagram.com/dewi",
     avatarText: "DW",
+    avatarImage: member2,
     gradientFrom: "from-orange-400",
     gradientTo: "to-amber-600",
     badgeBg: "bg-amber-100 text-amber-800 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800",
@@ -72,10 +81,12 @@ const TEAM_MEMBERS = [
     id: 3,
     name: "Nathania Englandia Saraswati",
     role: "Full-Stack Development",
-    task: "Membangun antarmuka peta interaktif menggunakan Leaflet.js, merancang visualisasi dashboard laporan warga, serta dashboard analisis admin yang dinamis.",
-    github: "https://github.com/nathania",
-    linkedin: "https://linkedin.com/in/nathania",
+    task: "Merancang arsitektur database Supabase, mengelola REST APIs, sistem otentikasi multi-role (Warga/Petugas/Admin), serta optimasi serverless Cloudflare.",
+    github: "https://github.com/yzohan",
+    linkedin: "https://linkedin.com/in/nathania-englandia-b4b59836b",
+    instagram: "https://instagram.com/nathania",
     avatarText: "NS",
+    avatarImage: member3,
     gradientFrom: "from-blue-400",
     gradientTo: "to-indigo-600",
     badgeBg: "bg-blue-100 text-blue-800 border-blue-200 dark:bg-blue-950/50 dark:text-blue-300 dark:border-blue-800",
@@ -87,8 +98,10 @@ const TEAM_MEMBERS = [
     role: "Artificial Intelligence",
     task: "Melatih model CNN Keras untuk klasifikasi detail jalan berlubang, mengoptimalkan pipeline machine learning untuk integrasi dengan Flask API backend.",
     github: "https://github.com/Zidfar",
-    linkedin: "https://linkedin.com/in/zidan",
+    linkedin: "https://linkedin.com/in/zidan-farabi-0a0477283",
+    instagram: "https://instagram.com/Zidfar",
     avatarText: "ZF",
+    avatarImage: member4,
     gradientFrom: "from-cyan-400",
     gradientTo: "to-blue-600",
     badgeBg: "bg-cyan-100 text-cyan-800 border-cyan-200 dark:bg-cyan-950/50 dark:text-cyan-300 dark:border-cyan-800",
@@ -98,10 +111,12 @@ const TEAM_MEMBERS = [
     id: 5,
     name: "Nethania Emmanuela Rahadian",
     role: "Full-Stack Development",
-    task: "Merancang arsitektur database Supabase, mengelola REST APIs, sistem otentikasi multi-role (Warga/Petugas/Admin), serta optimasi serverless Cloudflare.",
+    task: "Menyusun tata letak navigasi sidebar menu, membangun halaman pengaturan (settings), mengelola manajemen data kondisi jalan, serta mengimplementasikan visualisasi grafik statistik pada dashboard utama AURA.",
     github: "https://github.com/nethania",
     linkedin: "https://linkedin.com/in/nethania",
+    instagram: "https://instagram.com/nethania",
     avatarText: "NR",
+    avatarImage: member5,
     gradientFrom: "from-purple-400",
     gradientTo: "to-pink-600",
     badgeBg: "bg-purple-100 text-purple-800 border-purple-200 dark:bg-[#2e1b4e] dark:text-[#d3adff] dark:border-[#4d2d7c]",
@@ -164,6 +179,7 @@ function TeamPage() {
                   {/* Overlapping Avatar */}
                   <div className="absolute -top-8 left-5 md:left-6">
                     <Avatar className="h-14 w-14 ring-4 ring-white dark:ring-[#1e1e1e] shadow-sm">
+                      <AvatarImage src={m.avatarImage} alt={m.name} className="object-cover" />
                       <AvatarFallback className={`bg-gradient-to-br ${m.gradientFrom} ${m.gradientTo} text-white font-extrabold text-base`}>
                         {m.avatarText}
                       </AvatarFallback>
@@ -193,6 +209,14 @@ function TeamPage() {
                         className="p-1.5 text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-[#2b2b2b] rounded-full transition-all"
                       >
                         <Linkedin className="w-3.5 h-3.5" />
+                      </a>
+                      <a 
+                        href={m.instagram} 
+                        target="_blank" 
+                        rel="noreferrer" 
+                        className="p-1.5 text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-[#2b2b2b] rounded-full transition-all"
+                      >
+                        <Instagram className="w-3.5 h-3.5" />
                       </a>
                     </div>
                   </div>
