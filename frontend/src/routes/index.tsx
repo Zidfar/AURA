@@ -634,7 +634,7 @@ function HomePage() {
               </div>
               
               <blockquote className="text-lg sm:text-xl font-semibold leading-relaxed text-foreground italic">
-                “Dulu melaporkan jalan berlubang sangat membingungkan dan memakan waktu berminggu-minggu tanpa kejelasan. Dengan AURA, saya tinggal ambil foto, kirim, dan dalam tiga hari jalanan kompleks kami sudah mulus ditambal. Anak-anak sekarang aman bermain sepeda lagi.”
+                “Dulu melaporkan jalan berlubang sangat membingungkan dan memakan waktu berminggu-minggu tanpa kejelasan. Dengan AURA, saya tinggal ambil foto, kirim, dan dalam tiga hari jalanan kompleks kami sudah mulus ditambal.”
               </blockquote>
               
               <div className="flex flex-col sm:flex-row items-center gap-3 pt-4">
@@ -642,7 +642,7 @@ function HomePage() {
                   RS
                 </div>
                 <div className="text-left text-xs">
-                  <p className="font-extrabold text-foreground">Rini Suryani</p>
+                  <p className="font-extrabold text-foreground">Carlos Sainz</p>
                   <p className="text-muted-foreground">Warga Kelurahan Babakan · Pengguna AURA</p>
                 </div>
                 <span className="hidden sm:inline-flex items-center gap-1 rounded-full border border-border bg-card px-2.5 py-0.5 text-[10px] font-semibold text-muted-foreground">
@@ -703,9 +703,7 @@ function ScrollReveal({ children, className = "", delay = 0, direction = "up" }:
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsIntersecting(true);
-        }
+        setIsIntersecting(entry.isIntersecting);
       },
       {
         threshold: 0.05,
